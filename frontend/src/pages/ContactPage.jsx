@@ -52,14 +52,15 @@ const ContactPage = () => {
   const isOpen = currentHour >= 12 && currentHour < 22;
 
   return (
-    <div className="min-h-screen bg-primary">
+    <div className="min-h-screen bg-white">
       {/* Contact Hero */}
-      <section className="section-padding">
+      <section className="hero-section">
         <div className="container-custom">
-          <div className="text-center max-w-4xl mx-auto mb-12">
-            <h1 className="text-5xl font-bold text-black mb-6">
+          <div className="text-center max-w-4xl mx-auto">
+            <h1 className="text-5xl font-bold text-gray-900 mb-6">
               Get in Touch
             </h1>
+            <div className="accent-line"></div>
             <p className="text-xl text-gray-600 leading-relaxed">
               Ready to experience authentic African and Antillean cuisine? 
               Contact us for reservations, catering, or any questions about our menu.
@@ -69,18 +70,18 @@ const ContactPage = () => {
       </section>
 
       {/* Contact Methods */}
-      <section className="pb-16">
+      <section className="section-padding">
         <div className="container-custom">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-16">
             {/* Phone */}
-            <div className="card-white text-center">
-              <div className="flex justify-center mb-4">
-                <div className="p-3 bg-lime-100 rounded-full">
-                  <Phone size={32} className="text-black" />
+            <div className="card-custom text-center">
+              <div className="flex justify-center mb-6">
+                <div className="w-16 h-16 bg-red-100 rounded-full flex items-center justify-center">
+                  <Phone size={32} className="text-red-600" />
                 </div>
               </div>
-              <h3 className="text-xl font-semibold mb-3">Call Us</h3>
-              <p className="text-gray-600 mb-4">
+              <h3 className="text-xl font-semibold mb-4">Call Us</h3>
+              <p className="text-gray-600 mb-6">
                 Speak directly with our team for immediate assistance
               </p>
               <a 
@@ -89,23 +90,23 @@ const ContactPage = () => {
               >
                 {restaurantInfo.phone}
               </a>
-              <p className="text-sm text-gray-500 mt-3">
+              <p className="text-sm text-gray-500 mt-4">
                 {isOpen ? 'We\'re currently open' : 'Currently closed - we\'ll call back'}
               </p>
             </div>
 
             {/* Location */}
-            <div className="card-white text-center">
-              <div className="flex justify-center mb-4">
-                <div className="p-3 bg-lime-100 rounded-full">
-                  <MapPin size={32} className="text-black" />
+            <div className="card-custom text-center">
+              <div className="flex justify-center mb-6">
+                <div className="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center">
+                  <MapPin size={32} className="text-green-600" />
                 </div>
               </div>
-              <h3 className="text-xl font-semibold mb-3">Visit Us</h3>
-              <p className="text-gray-600 mb-4">
+              <h3 className="text-xl font-semibold mb-4">Visit Us</h3>
+              <p className="text-gray-600 mb-6">
                 Come and experience our warm, welcoming atmosphere
               </p>
-              <address className="not-italic text-black font-medium mb-4">
+              <address className="not-italic text-gray-900 font-medium mb-4">
                 {restaurantInfo.address}
               </address>
               <button 
@@ -117,14 +118,14 @@ const ContactPage = () => {
             </div>
 
             {/* Online Ordering */}
-            <div className="card-white text-center">
-              <div className="flex justify-center mb-4">
-                <div className="p-3 bg-lime-100 rounded-full">
-                  <MessageCircle size={32} className="text-black" />
+            <div className="card-custom text-center">
+              <div className="flex justify-center mb-6">
+                <div className="w-16 h-16 bg-orange-100 rounded-full flex items-center justify-center">
+                  <MessageCircle size={32} className="text-orange-600" />
                 </div>
               </div>
-              <h3 className="text-xl font-semibold mb-3">Order Online</h3>
-              <p className="text-gray-600 mb-4">
+              <h3 className="text-xl font-semibold mb-4">Order Online</h3>
+              <p className="text-gray-600 mb-6">
                 Quick and convenient delivery to your door
               </p>
               <div className="space-y-3">
@@ -135,7 +136,7 @@ const ContactPage = () => {
                   Uber Eats
                 </button>
                 <button 
-                  className="btn-secondary w-full"
+                  className="btn-accent w-full"
                   onClick={() => window.open('https://www.just-eat.ch', '_blank')}
                 >
                   Just Eat
@@ -147,18 +148,18 @@ const ContactPage = () => {
           {/* Reservation Form & Hours */}
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
             {/* Reservation Form */}
-            <Card className="p-8">
-              <div className="flex items-center space-x-3 mb-6">
-                <div className="p-2 bg-lime-100 rounded-lg">
-                  <Calendar size={24} className="text-black" />
+            <div className="card-custom">
+              <div className="flex items-center space-x-4 mb-8">
+                <div className="w-12 h-12 bg-red-100 rounded-full flex items-center justify-center">
+                  <Calendar size={24} className="text-red-600" />
                 </div>
-                <h2 className="text-2xl font-semibold text-black">Make a Reservation</h2>
+                <h2 className="text-2xl font-semibold text-gray-900">Make a Reservation</h2>
               </div>
 
               <form onSubmit={handleSubmit} className="space-y-6">
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   <div className="space-y-2">
-                    <Label htmlFor="name">Full Name *</Label>
+                    <Label htmlFor="name" className="text-gray-700 font-medium">Full Name *</Label>
                     <Input
                       id="name"
                       name="name"
@@ -166,10 +167,11 @@ const ContactPage = () => {
                       onChange={handleInputChange}
                       placeholder="Your full name"
                       required
+                      className="border-gray-300 focus:border-red-600 focus:ring-red-600"
                     />
                   </div>
                   <div className="space-y-2">
-                    <Label htmlFor="phone">Phone Number *</Label>
+                    <Label htmlFor="phone" className="text-gray-700 font-medium">Phone Number *</Label>
                     <Input
                       id="phone"
                       name="phone"
@@ -178,12 +180,13 @@ const ContactPage = () => {
                       onChange={handleInputChange}
                       placeholder="+41 XX XXX XX XX"
                       required
+                      className="border-gray-300 focus:border-red-600 focus:ring-red-600"
                     />
                   </div>
                 </div>
 
                 <div className="space-y-2">
-                  <Label htmlFor="email">Email Address</Label>
+                  <Label htmlFor="email" className="text-gray-700 font-medium">Email Address</Label>
                   <Input
                     id="email"
                     name="email"
@@ -191,12 +194,13 @@ const ContactPage = () => {
                     value={formData.email}
                     onChange={handleInputChange}
                     placeholder="your.email@example.com"
+                    className="border-gray-300 focus:border-red-600 focus:ring-red-600"
                   />
                 </div>
 
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                   <div className="space-y-2">
-                    <Label htmlFor="date">Preferred Date *</Label>
+                    <Label htmlFor="date" className="text-gray-700 font-medium">Preferred Date *</Label>
                     <Input
                       id="date"
                       name="date"
@@ -205,10 +209,11 @@ const ContactPage = () => {
                       onChange={handleInputChange}
                       min={new Date().toISOString().split('T')[0]}
                       required
+                      className="border-gray-300 focus:border-red-600 focus:ring-red-600"
                     />
                   </div>
                   <div className="space-y-2">
-                    <Label htmlFor="time">Preferred Time *</Label>
+                    <Label htmlFor="time" className="text-gray-700 font-medium">Preferred Time *</Label>
                     <Input
                       id="time"
                       name="time"
@@ -218,10 +223,11 @@ const ContactPage = () => {
                       min="12:00"
                       max="21:30"
                       required
+                      className="border-gray-300 focus:border-red-600 focus:ring-red-600"
                     />
                   </div>
                   <div className="space-y-2">
-                    <Label htmlFor="guests">Number of Guests *</Label>
+                    <Label htmlFor="guests" className="text-gray-700 font-medium">Number of Guests *</Label>
                     <Input
                       id="guests"
                       name="guests"
@@ -232,12 +238,13 @@ const ContactPage = () => {
                       min="1"
                       max="20"
                       required
+                      className="border-gray-300 focus:border-red-600 focus:ring-red-600"
                     />
                   </div>
                 </div>
 
                 <div className="space-y-2">
-                  <Label htmlFor="message">Special Requests</Label>
+                  <Label htmlFor="message" className="text-gray-700 font-medium">Special Requests</Label>
                   <Textarea
                     id="message"
                     name="message"
@@ -245,6 +252,7 @@ const ContactPage = () => {
                     onChange={handleInputChange}
                     placeholder="Any dietary restrictions, special occasions, or other requests..."
                     rows={4}
+                    className="border-gray-300 focus:border-red-600 focus:ring-red-600"
                   />
                 </div>
 
@@ -258,32 +266,32 @@ const ContactPage = () => {
                   For urgent requests, please call us directly.
                 </p>
               </form>
-            </Card>
+            </div>
 
             {/* Hours & Info */}
             <div className="space-y-8">
               {/* Opening Hours */}
-              <Card className="p-8">
-                <div className="flex items-center space-x-3 mb-6">
-                  <div className="p-2 bg-lime-100 rounded-lg">
-                    <Clock size={24} className="text-black" />
+              <div className="card-custom">
+                <div className="flex items-center space-x-4 mb-8">
+                  <div className="w-12 h-12 bg-green-100 rounded-full flex items-center justify-center">
+                    <Clock size={24} className="text-green-600" />
                   </div>
-                  <h2 className="text-2xl font-semibold text-black">Opening Hours</h2>
+                  <h2 className="text-2xl font-semibold text-gray-900">Opening Hours</h2>
                 </div>
 
-                <div className="space-y-3">
+                <div className="space-y-4">
                   {Object.entries(hours).map(([day, time]) => (
-                    <div key={day} className="flex justify-between items-center py-2 border-b border-gray-100 last:border-b-0">
+                    <div key={day} className="flex justify-between items-center py-3 border-b border-gray-100 last:border-b-0">
                       <span className={`font-medium ${
                         day === new Date().toLocaleDateString('en-US', { weekday: 'long' }) 
-                          ? 'text-black' 
+                          ? 'text-gray-900' 
                           : 'text-gray-600'
                       }`}>
                         {day}
                       </span>
                       <span className={`${
                         day === new Date().toLocaleDateString('en-US', { weekday: 'long' }) 
-                          ? 'text-black font-semibold' 
+                          ? 'text-gray-900 font-semibold' 
                           : 'text-gray-600'
                       }`}>
                         {time}
@@ -297,83 +305,99 @@ const ContactPage = () => {
                     ? 'bg-green-50 border-green-200 text-green-700'
                     : 'bg-red-50 border-red-200 text-red-700'
                 }`}>
-                  <div className="flex items-center space-x-2">
-                    <Clock size={16} />
-                    <span className="text-sm font-medium">
+                  <div className="flex items-center space-x-3">
+                    <Clock size={20} />
+                    <span className="font-medium">
                       {isOpen ? 'Currently Open' : 'Currently Closed'}
                     </span>
                   </div>
-                  <p className="text-xs mt-1">
+                  <p className="text-sm mt-1">
                     {isOpen ? 'Accepting walk-ins and reservations' : 'Next opening: Tomorrow 12:00 PM'}
                   </p>
                 </div>
-              </Card>
+              </div>
 
               {/* Additional Info */}
-              <Card className="p-8">
-                <div className="flex items-center space-x-3 mb-6">
-                  <div className="p-2 bg-lime-100 rounded-lg">
-                    <Users size={24} className="text-black" />
+              <div className="card-custom">
+                <div className="flex items-center space-x-4 mb-8">
+                  <div className="w-12 h-12 bg-orange-100 rounded-full flex items-center justify-center">
+                    <Users size={24} className="text-orange-600" />
                   </div>
-                  <h2 className="text-2xl font-semibold text-black">Group Events & Catering</h2>
+                  <h2 className="text-2xl font-semibold text-gray-900">Group Events & Catering</h2>
                 </div>
 
                 <div className="space-y-4">
                   <p className="text-gray-600">
                     Planning a special event? We offer catering services for:
                   </p>
-                  <ul className="space-y-2 text-gray-600">
-                    <li>• Corporate events and meetings</li>
-                    <li>• Birthday parties and celebrations</li>
-                    <li>• Cultural events and festivals</li>
-                    <li>• Private dining for groups (15+ people)</li>
+                  <ul className="space-y-3 text-gray-600">
+                    <li className="flex items-center space-x-3">
+                      <div className="w-2 h-2 bg-orange-500 rounded-full"></div>
+                      <span>Corporate events and meetings</span>
+                    </li>
+                    <li className="flex items-center space-x-3">
+                      <div className="w-2 h-2 bg-orange-500 rounded-full"></div>
+                      <span>Birthday parties and celebrations</span>
+                    </li>
+                    <li className="flex items-center space-x-3">
+                      <div className="w-2 h-2 bg-orange-500 rounded-full"></div>
+                      <span>Cultural events and festivals</span>
+                    </li>
+                    <li className="flex items-center space-x-3">
+                      <div className="w-2 h-2 bg-orange-500 rounded-full"></div>
+                      <span>Private dining for groups (15+ people)</span>
+                    </li>
                   </ul>
-                  <p className="text-sm text-gray-500">
+                  <p className="text-sm text-gray-500 mt-4">
                     Contact us at least 48 hours in advance for group bookings and catering orders.
                   </p>
                 </div>
-              </Card>
+              </div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* Map Section Placeholder */}
-      <section className="section-padding bg-white">
+      {/* Map Section */}
+      <section className="section-padding section-light">
         <div className="container-custom">
-          <div className="text-center mb-8">
-            <h2 className="text-3xl font-bold text-black mb-4">
+          <div className="text-center mb-12">
+            <h2 className="text-3xl font-bold text-gray-900 mb-4">
               Find Us in Meyrin
             </h2>
+            <div className="accent-line"></div>
             <p className="text-gray-600">
               Conveniently located with accessible parking and public transport nearby
             </p>
           </div>
           
-          <div className="card-custom text-center">
-            <div className="w-full h-64 bg-gray-200 rounded-lg flex items-center justify-center mb-6">
+          <div className="card-custom">
+            <div className="w-full h-80 bg-gray-100 rounded-lg flex items-center justify-center mb-8">
               <div className="text-center">
-                <MapPin size={48} className="text-gray-400 mx-auto mb-4" />
-                <p className="text-gray-500">Interactive map coming soon</p>
+                <div className="w-16 h-16 bg-red-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                  <MapPin size={32} className="text-red-600" />
+                </div>
+                <p className="text-gray-500 font-medium">Interactive map coming soon</p>
+                <p className="text-sm text-gray-400 mt-2">Click "Get Directions" above to view in Google Maps</p>
               </div>
             </div>
             
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6 text-left">
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
               <div>
-                <h4 className="font-semibold text-black mb-2">Address</h4>
-                <p className="text-gray-600 text-sm">
+                <h4 className="font-semibold text-gray-900 mb-3">Address</h4>
+                <p className="text-gray-600">
                   {restaurantInfo.address}
                 </p>
               </div>
               <div>
-                <h4 className="font-semibold text-black mb-2">Parking</h4>
-                <p className="text-gray-600 text-sm">
+                <h4 className="font-semibold text-gray-900 mb-3">Parking</h4>
+                <p className="text-gray-600">
                   Wheelchair-accessible parking spaces available nearby
                 </p>
               </div>
               <div>
-                <h4 className="font-semibold text-black mb-2">Public Transport</h4>
-                <p className="text-gray-600 text-sm">
+                <h4 className="font-semibold text-gray-900 mb-3">Public Transport</h4>
+                <p className="text-gray-600">
                   Bus stops within walking distance, train station 10 minutes away
                 </p>
               </div>
