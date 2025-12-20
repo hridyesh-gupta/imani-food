@@ -93,11 +93,11 @@ const Footer = () => {
         <div className="border-t border-gray-700 mt-8 pt-8 flex flex-col md:flex-row justify-between items-center">
           <div className="text-gray-400 text-sm">
             © 2024 Imani Food. All rights reserved.
-          </div>
-          <div className="flex space-x-6 mt-4 md:mt-0">
-            <span className="text-gray-400 text-sm">Available on:</span>
-            <span className="text-white text-sm font-medium">Uber Eats</span>
-            <span className="text-white text-sm font-medium">Just Eat</span>
+          </div><br />
+          <div className="flex flex-col md:flex-row justify-between items-center">
+             <span className="text-white-400 text-sm">
+                Developed and maintained with ❤️ by <strong><a href="https://ai.hridx.tech/" className="text-amber-400 underline underline-offset-4">HridxAI</a></strong>...
+            </span>
           </div>
         </div>
       </div>
